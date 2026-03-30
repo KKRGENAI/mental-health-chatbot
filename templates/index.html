@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}MindfulBot - Chat with AI Mental Health Support{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+
+    <!-- ===================================================
+         LEFT SIDEBAR - Quick Resources
+         =================================================== -->
+    <aside class="sidebar sidebar-left">
+        <div class="sidebar-card">
+            <h3><i class="fas fa-shield-alt"></i> Safe Space</h3>
+            <p>This is a judgment-free zone. Share openly. Your privacy is protected.</p>
+        </div>
+
+        <div class="sidebar-card mood-tracker">
+            <h3><i class="fas fa-smile"></i> How are you feeling?</h3>
+            <div class="mood-buttons">
+                <button class="mood-btn" data-mood="great" title="Great">😊</button>
+                <button class="mood-btn" data-mood="okay" title="Okay">😐</button>
+                <button class="mood-btn" data-mood="sad" title="Sad">😢</button>
+                <button class="mood-btn" data-mood="anxious" title="Anxious">😰</button>
+                <button class="mood-btn" data-mood="angry" title="Angry">😠</button>
+            </div>
+        </div>
+
+        <div class="sidebar-card">
+            <h3><i class="fas fa-lightbulb"></i> Quick Tips</h3>
+            <ul class="tips-list" id="quickTips">
+                <li>Take 3 slow, deep breaths</li>
+                <li>Name 5 things you can see around you</li>
+                <li>Drink a glass of water</li>
+                <li>You are not alone in this</li>
+            </ul>
+        </div>
+
+        <div class="sidebar-card crisis-card">
+            <h3><i class="fas fa-phone"></i> Need Immediate Help?</h3>
+            <a href="tel:988" class="crisis-link">
+                <i class="fas fa-phone-volume"></i>
+                Call/Text 988
+            </a>
+            <p class="crisis-sub">Suicide & Crisis Lifeline - 24/7</p>
+        </div>
+    </aside>
+
+    <!-- ===================================================
+         MAIN CHAT AREA
+         =================================================== -->
+    <main class="chat-main">
+
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <div class="bot-avatar">🧠</div>
+            <div class="bot-info">
+                <h2>MindfulBot</h2>
+                <span class="bot-status">
+                    <span class="status-dot"></span> Online & Ready to Listen
+                </span>
+            </div>
+            <div class="chat-actions">
+                <button class="action-btn" id="newChatBtn" title="Start new conversation">
+                    <i class="fas fa-plus"></i> New Chat
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div class="chat-messages" id="chatMessages">
+
+            <!-- Welcome Message (shown on load) -->
+            <div class="message bot-message welcome-message">
+                <div class="message-avatar">🧠</div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        <p>Hello! I'm <strong>MindfulBot</strong>, an AI companion here to support your mental wellbeing. 💙</p>
+                        <p>This is a <strong>safe, judgment-free space</strong> where you can share what's on your mind. I'm here to listen, offer support, and connect you with helpful resources.</p>
+                        <p><strong>How are you feeling today?</strong></p>
+                    </div>
+                    <div class="message-suggestions">
+                        <p>You can start with:</p>
+                        <button class="suggestion-btn" onclick="sendSuggestion(this)">I've been feeling anxious lately</button>
+                        <button class="suggestion-btn" onclick="sendSuggestion(this)">I'm having trouble sleeping</button>
+                        <button class="suggestion-btn" onclick="sendSuggestion(this)">I feel overwhelmed with work</button>
+                        <button class="suggestion-btn" onclick="sendSuggestion(this)">I just need someone to talk to</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+            <div class="message-avatar">🧠</div>
+            <div class="typing-bubble">
+                <span></span><span></span><span></span>
+            </div>
+            <p class="typing-text">MindfulBot is thinking...</p>
+        </div>
+
+        <!-- Chat Input Area -->
+        <div class="chat-input-area">
+            <div class="input-container">
+                <textarea
+                    id="messageInput"
+                    placeholder="Share what's on your mind... (Press Enter to send, Shift+Enter for new line)"
+                    rows="1"
+                    maxlength="1000"
+                ></textarea>
+                <div class="input-actions">
+                    <span class="char-count" id="charCount">0/1000</span>
+                    <button id="sendBtn" class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="input-disclaimer">
+                <i class="fas fa-lock"></i>
+                Your conversations are private. For emergencies, call <strong>988</strong> or <strong>911</strong>.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- ===================================================
+         RIGHT SIDEBAR - Dynamic Resources
+         =================================================== -->
+    <aside class="sidebar sidebar-right" id="resourceSidebar">
+
+        <div class="sidebar-card">
+            <h3><i class="fas fa-book-open"></i> Helpful Resources</h3>
+            <p>Based on your conversation, here are some resources that might help:</p>
+        </div>
+
+        <div id="dynamicResources">
+            <!-- Resources are injected here by JavaScript based on detected emotion -->
+        </div>
+
+        <div class="sidebar-card">
+            <h3><i class="fas fa-lungs"></i> Quick Breathing Exercise</h3>
+            <div class="breathing-exercise">
+                <div class="breathing-circle" id="breathingCircle">
+                    <span id="breathText">Start</span>
+                </div>
+                <button class="breathing-btn" id="breathBtn" onclick="toggleBreathing()">
+                    Begin Exercise
+                </button>
+                <p class="breathing-desc">Box Breathing: Reduces anxiety in 2 minutes</p>
+            </div>
+        </div>
+
+        <!-- Feedback Widget -->
+        <div class="sidebar-card feedback-card">
+            <h3><i class="fas fa-star"></i> Was this helpful?</h3>
+            <div class="star-rating" id="starRating">
+                <span class="star" data-rating="1">⭐</span>
+                <span class="star" data-rating="2">⭐</span>
+                <span class="star" data-rating="3">⭐</span>
+                <span class="star" data-rating="4">⭐</span>
+                <span class="star" data-rating="5">⭐</span>
+            </div>
+            <p id="feedbackMsg" style="display:none; color: #2ecc71; font-size: 0.85rem;">
+                Thank you for your feedback! 💙
+            </p>
+        </div>
+
+    </aside>
+
+</div>
+
+<!-- ===================================================
+     CRISIS MODAL - Shows when crisis detected
+     =================================================== -->
+<div class="modal-overlay" id="crisisModal" style="display: none;">
+    <div class="modal crisis-modal">
+        <div class="modal-header">
+            <span class="modal-icon">🆘</span>
+            <h2>You Are Not Alone</h2>
+        </div>
+        <div class="modal-body">
+            <p>I'm very concerned about what you've shared. <strong>Help is available right now.</strong></p>
+
+            <div class="crisis-contacts">
+                <a href="tel:988" class="crisis-contact-btn primary">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Call or Text 988</strong>
+                        <small>Suicide & Crisis Lifeline - 24/7</small>
+                    </div>
+                </a>
+                <a href="sms:741741?body=HOME" class="crisis-contact-btn">
+                    <i class="fas fa-sms"></i>
+                    <div>
+                        <strong>Text HOME to 741741</strong>
+                        <small>Crisis Text Line - 24/7</small>
+                    </div>
+                </a>
+                <a href="tel:911" class="crisis-contact-btn emergency">
+                    <i class="fas fa-ambulance"></i>
+                    <div>
+                        <strong>Call 911</strong>
+                        <small>For immediate danger</small>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button onclick="closeCrisisModal()" class="btn-continue">
+                I'm Safe - Continue Chatting
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

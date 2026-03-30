@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Mental Health Resources - MindfulBot by KKRGENAI{% endblock %}
+
+{% block content %}
+<div class="resources-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>💙 Mental Health Resources</h1>
+        <p>Evidence-based tools, hotlines, and information to support your wellbeing</p>
+        <div class="header-actions">
+            <a href="/" class="btn-primary">
+                <i class="fas fa-comments"></i> Start Chatting
+            </a>
+        </div>
+    </div>
+
+    <!-- Crisis Banner -->
+    <div class="crisis-banner">
+        <div class="crisis-banner-content">
+            <span class="crisis-icon">🆘</span>
+            <div>
+                <strong>In Crisis? Get Help Now:</strong>
+                <span> Call or Text <a href="tel:988">988</a> (24/7) &nbsp;|&nbsp;
+                       Text HOME to <strong>741741</strong> &nbsp;|&nbsp;
+                       Emergency: <a href="tel:911">911</a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crisis Resources Section -->
+    <section class="resource-section">
+        <h2><i class="fas fa-phone-volume"></i> Crisis Hotlines</h2>
+        <div class="resource-grid">
+            {% for resource in resources.crisis_resources %}
+            <div class="resource-card crisis-resource">
+                <div class="resource-icon">
+                    {% if resource.type == 'phone' %}📞
+                    {% elif resource.type == 'text' %}💬
+                    {% else %}🌐{% endif %}
+                </div>
+                <div class="resource-info">
+                    <h3>{{ resource.name }}</h3>
+                    <div class="resource-contact">{{ resource.contact }}</div>
+                    <p>{{ resource.description }}</p>
+                    <span class="resource-availability">
+                        <i class="fas fa-clock"></i> {{ resource.availability }} |
+                        <i class="fas fa-globe"></i> {{ resource.country }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Mental Health Resources by Category -->
+    {% for category in resources.mental_health_resources %}
+    <section class="resource-section">
+        <h2>{{ category.icon }} {{ category.category }}</h2>
+        <div class="category-content">
+
+            <!-- Resource Links -->
+            <div class="resource-links">
+                <h3>📚 Helpful Resources</h3>
+                <div class="resource-grid">
+                    {% for resource in category.resources %}
+                    <a href="{{ resource.url }}" target="_blank" class="resource-card link-card">
+                        <div class="resource-info">
+                            <h4>{{ resource.name }}
+                                <i class="fas fa-external-link-alt" style="font-size:0.7rem"></i>
+                            </h4>
+                            <p>{{ resource.description }}</p>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Self-Help Tips -->
+            <div class="self-help-tips">
+                <h3>💡 Self-Help Tips</h3>
+                <ul class="tips-list">
+                    {% for tip in category.self_help_tips %}
+                    <li>
+                        <span class="tip-number">{{ loop.index }}</span>
+                        {{ tip }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+    {% endfor %}
+
+    <!-- Breathing Exercises Section -->
+    <section class="resource-section">
+        <h2>🧘 Breathing Exercises</h2>
+        <p class="section-desc">These techniques are scientifically proven to reduce anxiety and stress within minutes.</p>
+        <div class="resource-grid exercises-grid">
+            {% for exercise in resources.breathing_exercises %}
+            <div class="exercise-card">
+                <h3>{{ exercise.name }}</h3>
+                <div class="exercise-steps">
+                    {% for step in exercise.steps %}
+                    <div class="exercise-step">
+                        <span class="step-num">{{ loop.index }}</span>
+                        <span>{{ step }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="exercise-meta">
+                    <span><i class="fas fa-clock"></i> {{ exercise.duration }}</span>
+                    <span><i class="fas fa-bullseye"></i> Best for: {{ exercise.best_for }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer-box">
+        <i class="fas fa-info-circle"></i>
+        <div>
+            <strong>Important Disclaimer:</strong>
+            MindfulBot and these resources are for educational and supportive purposes only.
+            They do not replace professional mental health diagnosis, treatment, or therapy.
+            If you are experiencing a mental health crisis, please contact a licensed professional
+            or call emergency services immediately.
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+        <h2>Ready to Talk?</h2>
+        <p>MindfulBot is here to listen whenever you need support.</p>
+        <a href="/" class="btn-primary large">
+            <i class="fas fa-comments"></i> Start a Conversation
+        </a>
+        <p class="cta-contact">
+            Questions? Contact us at
+            <a href="https://kkrgenaiinnovations.com/" target="_blank">kkrgenaiinnovations.com</a> |
+            WhatsApp: <a href="https://wa.me/14708616312">+1 470-861-6312</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

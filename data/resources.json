@@ -1,0 +1,155 @@
+{
+  "crisis_resources": [
+    {
+      "name": "988 Suicide & Crisis Lifeline",
+      "contact": "Call or Text 988",
+      "description": "Free, confidential support for people in distress. Available 24/7 in the US.",
+      "type": "phone",
+      "availability": "24/7",
+      "country": "US"
+    },
+    {
+      "name": "Crisis Text Line",
+      "contact": "Text HOME to 741741",
+      "description": "Free, confidential text-based crisis support. Available 24/7.",
+      "type": "text",
+      "availability": "24/7",
+      "country": "US"
+    },
+    {
+      "name": "International Crisis Centres",
+      "contact": "https://www.iasp.info/resources/Crisis_Centres/",
+      "description": "Find crisis support in your country through IASP's global directory.",
+      "type": "website",
+      "availability": "Varies by location",
+      "country": "International"
+    }
+  ],
+  "mental_health_resources": [
+    {
+      "category": "Anxiety",
+      "icon": "😰",
+      "resources": [
+        {
+          "name": "Anxiety & Depression Association of America",
+          "url": "https://adaa.org/",
+          "description": "Evidence-based resources, self-help tools, and therapist finder"
+        },
+        {
+          "name": "Calm App",
+          "url": "https://www.calm.com/",
+          "description": "Guided meditations, breathing exercises, and sleep stories"
+        }
+      ],
+      "self_help_tips": [
+        "Try the 4-7-8 breathing technique: Inhale for 4 seconds, hold for 7, exhale for 8",
+        "Ground yourself with 5-4-3-2-1: Name 5 things you see, 4 you hear, 3 you can touch, 2 you smell, 1 you taste",
+        "Limit caffeine and alcohol, which can trigger or worsen anxiety",
+        "Regular exercise (even a 20-minute walk) significantly reduces anxiety levels"
+      ]
+    },
+    {
+      "category": "Depression",
+      "icon": "💙",
+      "resources": [
+        {
+          "name": "National Alliance on Mental Illness (NAMI)",
+          "url": "https://www.nami.org/",
+          "description": "Free mental health education, advocacy, and support groups"
+        },
+        {
+          "name": "MoodGym",
+          "url": "https://moodgym.com.au/",
+          "description": "Interactive CBT-based program for depression and anxiety"
+        }
+      ],
+      "self_help_tips": [
+        "Set very small, achievable daily goals - even making your bed counts",
+        "Try to get outside for at least 15 minutes of sunlight each day",
+        "Connect with someone you trust - isolation makes depression worse",
+        "Track your mood daily to identify patterns and triggers"
+      ]
+    },
+    {
+      "category": "Stress Management",
+      "icon": "🧘",
+      "resources": [
+        {
+          "name": "Headspace",
+          "url": "https://www.headspace.com/",
+          "description": "Guided meditation and mindfulness for everyday stress"
+        },
+        {
+          "name": "MindTools Stress Management",
+          "url": "https://www.mindtools.com/pages/main/newMN_TCS.htm",
+          "description": "Evidence-based stress management techniques and tools"
+        }
+      ],
+      "self_help_tips": [
+        "Use the Pomodoro technique: Work for 25 minutes, then take a 5-minute break",
+        "Write down your worries in a journal to clear your mind",
+        "Practice progressive muscle relaxation before bed",
+        "Identify your top stress triggers and create specific action plans"
+      ]
+    },
+    {
+      "category": "Sleep",
+      "icon": "😴",
+      "resources": [
+        {
+          "name": "Sleep Foundation",
+          "url": "https://www.sleepfoundation.org/",
+          "description": "Science-backed sleep tips and disorders information"
+        }
+      ],
+      "self_help_tips": [
+        "Keep a consistent sleep schedule - same bedtime and wake time every day",
+        "Avoid screens for 1 hour before bed",
+        "Keep your bedroom cool (65-68°F / 18-20°C) for optimal sleep",
+        "Try journaling before bed to clear racing thoughts"
+      ]
+    },
+    {
+      "category": "Relationship Support",
+      "icon": "💕",
+      "resources": [
+        {
+          "name": "BetterHelp",
+          "url": "https://www.betterhelp.com/",
+          "description": "Online counseling with licensed therapists"
+        },
+        {
+          "name": "Psychology Today Therapist Finder",
+          "url": "https://www.psychologytoday.com/us/therapists",
+          "description": "Find a local or online therapist in your area"
+        }
+      ],
+      "self_help_tips": [
+        "Practice active listening: Give your full attention without planning your response",
+        "Use 'I feel' statements instead of 'You always/never'",
+        "Schedule regular check-ins with important people in your life",
+        "Remember: It's okay to ask for help and set healthy boundaries"
+      ]
+    }
+  ],
+  "breathing_exercises": [
+    {
+      "name": "Box Breathing",
+      "steps": ["Inhale for 4 seconds", "Hold for 4 seconds", "Exhale for 4 seconds", "Hold for 4 seconds"],
+      "duration": "2-5 minutes",
+      "best_for": "Anxiety, stress, focus"
+    },
+    {
+      "name": "4-7-8 Breathing",
+      "steps": ["Inhale through nose for 4 counts", "Hold breath for 7 counts", "Exhale through mouth for 8 counts"],
+      "duration": "3-4 cycles",
+      "best_for": "Sleep, acute anxiety"
+    },
+    {
+      "name": "Deep Belly Breathing",
+      "steps": ["Place hand on stomach", "Breathe in slowly through nose (feel belly rise)", "Breathe out slowly through mouth (feel belly fall)"],
+      "duration": "5 minutes",
+      "best_for": "General relaxation, panic attacks"
+    }
+  ]
+}

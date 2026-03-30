@@ -1,0 +1,42 @@
+# ============================================================
+# requirements.txt - Python Package Dependencies
+# ============================================================
+# HOW TO INSTALL:
+#   pip install -r requirements.txt
+#
+# WHAT EACH PACKAGE DOES:
+# ============================================================
+
+# Flask - Web framework to build the chatbot server
+# Think of Flask as the "skeleton" of our web application
+flask==3.0.0
+
+# Werkzeug - Helper utilities for Flask
+werkzeug==3.0.1
+
+# PyTorch - Deep learning framework that runs the AI model
+# This is what actually executes DialoGPT computations
+# NOTE: For CPU-only (default), install with:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch==2.1.0
+
+# Transformers - Hugging Face library for pre-trained AI models
+# This provides DialoGPT and makes loading models super easy!
+transformers==4.35.0
+
+# Sentencepiece - Tokenizer support for many language models
+sentencepiece==0.1.99
+
+# Accelerate - Speeds up model loading and inference
+accelerate==0.24.0
+
+# Requests - For making HTTP requests (optional but useful)
+requests==2.31.0
+
+# Python-dotenv - Load environment variables from .env file
+# Lets you store secret settings without hardcoding them
+python-dotenv==1.0.0
+
+# Gunicorn - Production web server (for deployment)
+# Use instead of Flask's built-in server in production
+gunicorn==21.2.0

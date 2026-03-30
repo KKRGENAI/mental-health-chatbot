@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MindfulBot - AI-Powered Mental Health Support by KKRGENAI Innovations">
+    <meta name="keywords" content="mental health, chatbot, AI, support, anxiety, depression">
+    <title>{% block title %}MindfulBot - Mental Health Support{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- ===================================================
+         NAVIGATION BAR
+         =================================================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo & Brand -->
+            <a href="/" class="nav-brand">
+                <div class="brand-icon">🧠</div>
+                <div class="brand-text">
+                    <span class="brand-name">MindfulBot</span>
+                    <span class="brand-sub">by KKRGENAI</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="nav-links">
+                <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                    <i class="fas fa-comments"></i> Chat
+                </a>
+                <a href="/resources" class="nav-link {% if request.path == '/resources' %}active{% endif %}">
+                    <i class="fas fa-heart"></i> Resources
+                </a>
+                <a href="{{ config.COMPANY_WEBSITE }}" target="_blank" class="nav-link">
+                    <i class="fas fa-external-link-alt"></i> KKRGENAI
+                </a>
+            </div>
+
+            <!-- Crisis Button -->
+            <a href="tel:988" class="crisis-btn">
+                <i class="fas fa-phone"></i>
+                <span>Crisis: 988</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===================================================
+         MAIN CONTENT AREA
+         =================================================== -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ===================================================
+         FOOTER
+         =================================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Company Info -->
+            <div class="footer-brand">
+                <div class="footer-logo">🧠 MindfulBot</div>
+                <p class="footer-desc">
+                    AI-powered mental health support designed with empathy and care.
+                    Built by KKRGENAI Innovations.
+                </p>
+                <div class="footer-social">
+                    <a href="{{ config.SOCIAL_LINKS.twitter }}" target="_blank" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="{{ config.SOCIAL_LINKS.facebook }}" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="{{ config.SOCIAL_LINKS.instagram }}" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="{{ config.SOCIAL_LINKS.linkedin }}" target="_blank" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://wa.me/14708616312" target="_blank" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">💬 Start Chatting</a></li>
+                    <li><a href="/resources">📚 Resources</a></li>
+                    <li><a href="{{ config.COMPANY_WEBSITE }}" target="_blank">🌐 KKRGENAI Website</a></li>
+                    <li><a href="mailto:{{ config.COMPANY_EMAIL }}">📧 Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Emergency Resources -->
+            <div class="footer-emergency">
+                <h4>🆘 Emergency Support</h4>
+                <ul>
+                    <li><a href="tel:988"><strong>988</strong> - Suicide & Crisis Lifeline</a></li>
+                    <li><strong>Text HOME</strong> to 741741</li>
+                    <li><a href="tel:911"><strong>911</strong> - Emergency Services</a></li>
+                </ul>
+                <p class="disclaimer">
+                    <i class="fas fa-info-circle"></i>
+                    MindfulBot provides support but does NOT replace
+                    professional mental health care.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 <a href="{{ config.COMPANY_WEBSITE }}" target="_blank">KKRGENAI Innovations</a>.
+               All rights reserved. |
+               <a href="{{ config.COMPANY_WEBSITE }}" target="_blank">Privacy Policy</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
